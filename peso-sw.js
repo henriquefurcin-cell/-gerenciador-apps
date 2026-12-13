@@ -1,0 +1,4 @@
+// Network only: never cache authentication, payment or other apps.
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);const target=new URL('calculadora-teste.html',self.registration.scope);if(e.request.mode!=='navigate'||u.origin!==target.origin||u.pathname!==target.pathname)return;e.respondWith(fetch(e.request).catch(()=>new Response('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Calculadora de Peso</title><body style="background:#14171b;color:white;font:18px system-ui;padding:24px"><h1>Sem conexão</h1><p>Conecte-se à internet para verificar seu acesso.</p><button onclick="location.reload()">Tentar novamente</button></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}})));});
