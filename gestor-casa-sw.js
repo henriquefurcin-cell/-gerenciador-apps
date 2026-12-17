@@ -1,7 +1,7 @@
-// Gestor Casa IA 2.2. Escopo restrito ao HTML do Gestor Casa.
+// Gestor Casa IA 2.3. Escopo restrito ao HTML do Gestor Casa.
 // Nunca intercepta ou guarda credenciais, Supabase, IA ou dados da família.
 'use strict';
-const CACHE='furcin-gestor-casa-shell-v2.2';
+const CACHE='furcin-gestor-casa-shell-v2.3';
 const root=new URL('./',self.location.href);
 const app=new URL('gestor-casa-ia-piloto.html',root);
 const shell=['gestor-casa-ia-piloto.html','gestor-casa-manifest.webmanifest','gestor-casa-icon-192.png','gestor-casa-icon-512.png','gestor-casa-maskable-512.png'].map(f=>new URL(f,root).href);
