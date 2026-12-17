@@ -1,0 +1,19 @@
+{
+  "id": "./gestor-casa-ia-piloto.html",
+  "name": "Gestor Casa IA",
+  "short_name": "Gestor Casa",
+  "description": "Organização financeira e doméstica familiar",
+  "lang": "pt-BR",
+  "start_url": "./gestor-casa-ia-piloto.html",
+  "scope": "./gestor-casa-ia-piloto.html",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#ea8a35",
+  "background_color": "#15181b",
+  "prefer_related_applications": false,
+  "icons": [
+    {"src":"./gestor-casa-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./gestor-casa-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"./gestor-casa-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
