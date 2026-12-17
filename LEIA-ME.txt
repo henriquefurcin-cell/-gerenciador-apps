@@ -1,0 +1,27 @@
+GESTOR CASA IA 2.0 — PILOTO DE SINCRONIZAÇÃO FAMILIAR
+
+Para atualizar: extraia o arquivo gestor-casa-ia-piloto.html e substitua
+o arquivo de mesmo nome na publicação HTTPS do Gestor Casa no GitHub Pages.
+Faça backup do espaço local antes. Não é necessário recriar tabelas:
+o esquema familiar já foi instalado no projeto Supabase existente.
+
+1. Abra Família compartilhada, entre com a conta do Gerenciador e crie a família.
+   A criação está reservada ao titular com piloto autorizado.
+2. Defina uma frase-senha exclusiva para criptografia (mínimo 16 caracteres).
+   Guarde-a fora do aplicativo. Não existe recuperação dessa senha.
+3. Cada integrante entra com sua própria conta e copia seu código de integrante.
+   O titular adiciona o código com a permissão Editor ou Visualizador.
+   A frase-senha é compartilhada separadamente, somente com pessoas confiáveis.
+4. Abra a família com a frase-senha. Edite e envie alterações manualmente.
+   Os demais integrantes usam Atualizar da nuvem.
+5. Se houver conflito, preserve a sessão com um backup protegido antes de atualizar.
+
+Não use dados reais nesta etapa piloto. A área em nuvem é separada do espaço
+local anterior. As alterações não enviadas ficam apenas na memória desta aba.
+Ao fechar a aba ou descartar a sessão, alterações não enviadas podem ser perdidas.
+A revogação não apaga cópias anteriores já baixadas. Troque a senha familiar
+quando necessário. O administrador do projeto não recebe a frase-senha.
+As contas dos integrantes precisam existir antes no Gerenciador.
+
+A ativação do servidor e os testes de permissões foram realizados.
+A validação do login e do fluxo completo em dois celulares ainda é necessária.
