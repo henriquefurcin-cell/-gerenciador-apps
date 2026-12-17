@@ -48,7 +48,7 @@ SOFTWARE.
 <html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="form-action 'none'; base-uri 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f7f5f1"><meta name="description" content="Gestor Casa IA — protótipo de organização financeira e doméstica.">
-<title>Gestor Casa IA • 2.1 piloto</title>
+<title>Gestor Casa IA • 2.2 piloto</title>
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./gestor-casa-manifest.webmanifest"><link rel="icon" type="image/png" href="./gestor-casa-icon-192.png"><link rel="apple-touch-icon" href="./gestor-casa-icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f6f5f1;--panel:#fff;--panel2:#f9f8f5;--ink:#272a2c;--muted:#737671;--line:#e8e6e1;--orange:#c36424;--accent:#ea8a35;--orange-bg:#fff1e3;--green:#217b56;--green-bg:#e7f4ec;--red:#b74747;--red-bg:#fcebe9;--blue:#397ca9;--blue-bg:#eaf3fa;--shadow:0 3px 15px #31291d08;--r:18px;--sidebar:226px}
@@ -83,7 +83,7 @@ html[data-theme=dark]{color-scheme:dark;--bg:#15181b;--panel:#21262a;--panel2:#2
 .cloud-shortcut{margin:10px 0}.cloud-banner{border-color:var(--accent)}.cloud-id{display:grid;gap:8px;margin:12px 0}.cloud-id code{font-size:12px;overflow-wrap:anywhere;user-select:all}.cloud-actions{margin-top:12px}.cloud-actions button{width:100%;justify-content:center}.cloud-member{flex-wrap:wrap}.cloud-member .grow{min-width:100px}.cloud-notice{margin-bottom:10px}.cloud-notice .tiny{margin-top:4px}.cloud-id button{justify-content:center}
 .cloud-banner{padding:12px 13px;align-items:center;gap:9px}.cloud-banner .grow{min-width:0}.cloud-banner small{line-height:1.32;display:block;margin-top:3px}.cloud-banner .link{flex-shrink:0;white-space:nowrap;font-size:12px;gap:5px;padding:8px}.cloud-panel-summary{display:flex;gap:10px;align-items:center;padding:12px;margin:8px 0}.cloud-panel-summary .grow{min-width:0}.cloud-panel-summary p{margin-top:2px}.cloud-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.cloud-card-actions button{justify-content:flex-start;text-align:left;min-height:45px;font-size:13px;gap:7px}.cloud-card-actions button .icon{width:18px;height:18px}.cloud-card-actions .wide{grid-column:1/-1}.cloud-card-actions .danger{color:var(--red)}.cloud-mini{font-size:12px;line-height:1.4;margin:6px 0 10px;color:var(--muted)}.cloud-auto-row{padding:8px 2px;border-bottom:1px solid var(--line)}.draft-card{display:grid;gap:5px}.draft-card .row{flex-wrap:wrap}.draft-card .row button{font-size:12px;padding:8px 10px}.ai-module-tools{border-top:1px solid var(--line);padding:8px 0;margin-top:4px}.ai-module-tools summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650;min-height:34px}.ai-module-tools summary:after{content:'+';margin-left:auto;font-size:19px;color:var(--muted)}.ai-module-tools[open] summary:after{content:'−'}.ai-module-tools .grid,.ai-module-tools .stack{margin-top:8px}.ai-module-tools button{justify-content:flex-start;text-align:left;font-size:13px}.ai-module-tools .icon{width:18px;height:18px}.ai-module-tools .ai-example{white-space:normal}.ai-module-tools p{margin-top:8px}
 @media(max-width:380px){.cloud-card-actions{grid-template-columns:1fr}.cloud-card-actions .wide{grid-column:auto}}
-</style>
+.bio-entry{display:grid;gap:6px;margin:12px 0}.bio-entry p{margin:0 0 4px}.bio-hero{display:flex;align-items:center;flex-direction:column;text-align:center;gap:9px;margin:12px 0 18px}.bio-hero .tag{width:60px;height:60px}.bio-hero p{max-width:320px;margin:0}.bio-hero h3{margin:0}</style>
 </head>
 <body><aside class="sidebar" id="sidebar"></aside><div class="layout"><header id="topbar" class="topbar"></header><main id="main"></main></div><nav class="bottom-nav" id="bottomNav" aria-label="Navegação principal"></nav><div id="modalHost"></div><div id="toastHost" role="status" aria-live="polite"></div>
 <script>
@@ -387,19 +387,19 @@ const cloudWritable=()=>cloudCtx&&['owner','editor'].includes(cloudCtx.role);
 const cloudOwner=()=>cloudCtx?.role==='owner';
 const cloudOriginOK=()=>location.origin===PILOT_ORIGIN&&secureBackupReady();
 const cloudStatus=()=>!cloudCtx?'Acesso individual e dados criptografados':cloudCtx.conflict?'Conflito · revise antes de sincronizar':cloudCtx.note?cloudCtx.note:cloudCtx.dirty?(!cloudOnline()?'Sem internet · alterações pendentes':cloudCtx.auto?'Alterações pendentes · envio automático':'Alterações pendentes · envio manual'):'Sincronizado · revisão '+cloudCtx.revision;
-function cloudShortcut(){return '<section class="card cloud-shortcut"><div class="row between"><div class="grow"><b>'+ (cloudCtx?'Família na nuvem':'Família compartilhada')+'</b><div class="tiny muted">'+esc(cloudStatus())+'</div></div>'+btn(cloudCtx?'Sincronizar':'Abrir','users','cloud-panel','secondary')+'</div></section>'}
+function cloudShortcut(){return '<section class="card cloud-shortcut"><div class="row between"><div class="grow"><b>'+ (cloudCtx?'Família na nuvem':'Família compartilhada')+'</b><div class="tiny muted">'+esc(cloudStatus())+'</div></div>'+btn(cloudCtx?'Sincronizar':bioRead()?'Desbloquear':bioLast()?'Reabrir':'Abrir',!cloudCtx&&bioRead()?'fingerprint':'users',!cloudCtx&&(bioLast()||bioRead())?'bio-resume':'cloud-panel','secondary')+'</div></section>'}
 function cloudBanner(){return '<div class="space-banner cloud-banner">'+tag('cloud','gray')+'<div class="grow"><b>'+esc(cloudCtx.name)+' · <span data-cloud-role>'+cloudRoleLabel(cloudCtx.role)+'</span></b><small data-cloud-state>'+esc(cloudStatus())+'</small></div><button type="button" class="link" data-action="cloud-panel">'+icon('refresh-cw')+' Nuvem</button></div>'}
 function cloudCommit(next){
  const fail=t=>{commitError=t;toast(t);return false};
  if(!cloudWritable())return fail('Visualizador: não pode alterar dados da família.');
- if(cloudBusy)return fail('Sincronização em andamento. Aguarde.');
+ if(cloudBusy||bioBusy)return fail('Operação de proteção ou sincronização em andamento. Aguarde.');
  if(next.active!=='local'||!validateStore(next))return fail('Não foi possível salvar: dados ou espaço inválidos.');
  ledger=next;syncLedger();cloudAutoEdited();return true;
 }
 function cloudMessage(t){const e=$('#cloudStatus');if(e)e.textContent=t;else toast(t)}
 function cloudHeader(note=''){return '<div class="notice cloud-notice">'+icon('lock')+'<div><b>Proteção da família</b><div class="tiny">Use dados fictícios neste piloto. A senha de criptografia é diferente da senha de login e não é enviada ao servidor. Não há recuperação da senha familiar.</div></div></div>'+(note?'<p class="tiny muted">'+esc(note)+'</p>':'')}
 function cloudAuthForm(){
- openModal('Acesso familiar',''+cloudHeader('Use a conta cadastrada no Gerenciador Furcin Apps. Não é necessário liberar a IA para um integrante convidado.')+'<form id="cloudLoginForm"><label class="field">E-mail<input type="email" autocomplete="username" name="email" required maxlength="254"></label><label class="field">Senha da conta<input type="password" autocomplete="current-password" name="password" required></label><p class="tiny muted">O login da família é separado da IA. A sessão não fica salva no navegador.</p><p id="cloudStatus" class="tiny muted" aria-live="polite"></p><div class="modal-footer">'+btn('Voltar','x','close')+'<button class="primary" type="submit">'+icon('check')+' Entrar</button></div></form>');
+ openModal('Acesso familiar',''+cloudHeader('Use a conta cadastrada no Gerenciador Furcin Apps. Não é necessário liberar a IA para um integrante convidado.') +bioEntryButton()+'<form id="cloudLoginForm"><label class="field">E-mail<input type="email" autocomplete="username" name="email" required maxlength="254"></label><label class="field">Senha da conta<input type="password" autocomplete="current-password" name="password" required></label><p class="tiny muted">O login da família é separado da IA. A sessão só pode ser lembrada pelo cofre biométrico opcional.</p><p id="cloudStatus" class="tiny muted" aria-live="polite"></p><div class="modal-footer">'+btn('Voltar','x','close')+'<button class="primary" type="submit">'+icon('check')+' Entrar</button></div></form>');
 }
 function cloudAcceptAuth(a,expected=null){
  const id=a?.user?.id;if(!cloudUUID(id)||typeof a?.access_token!=='string'||!a.access_token||typeof a?.refresh_token!=='string'||!a.refresh_token||!Number.isFinite(a?.expires_in)||a.expires_in<=0||(expected&&expected!==id))throw Error('auth');
@@ -416,7 +416,7 @@ async function cloudToken(){
  if(!cloudAccount)throw Error('auth');
  if(cloudAccount.expires>Date.now()+60000)return cloudAccount.token;
  if(cloudRefreshPromise)return cloudRefreshPromise;
- const prev=cloudAccount;cloudRefreshPromise=(async()=>{try{const a=await cloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:prev.refresh}});if(cloudAccount!==prev)throw Error('auth');cloudAcceptAuth(a,prev.id);return cloudAccount.token}catch(e){if(cloudAccount===prev)cloudAccount=null;throw Error('auth')}})();
+ const prev=cloudAccount;cloudRefreshPromise=(async()=>{try{const a=await cloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:prev.refresh}});if(cloudAccount!==prev)throw Error('auth');cloudAcceptAuth(a,prev.id);await bioRefreshSaved(cloudAccount);return cloudAccount.token}catch(e){if(cloudAccount===prev&&(e.status===400||e.status===401||e.status===403)){cloudAccount=null;throw Error('auth')}throw e}})();
  try{return await cloudRefreshPromise}finally{cloudRefreshPromise=null}
 }
 async function cloudAPI(table,query='',opts={}){const token=await cloudToken();try{return await cloudFetch('/rest/v1/'+table+(query?'?'+query:''),{...opts,token})}catch(e){if(e?.status===401&&cloudAccount?.token===token)cloudAccount=null;throw e}}
@@ -424,7 +424,7 @@ const cloudError=e=>e?.message==='auth'||e?.status===401?'Sessão expirada. Entr
 async function cloudLogin(form){
  if(cloudBusy)return;if(!cloudOriginOK()){cloudMessage('Abra a versão publicada no GitHub Pages em HTTPS para conectar.');return}
  const f=new FormData(form),expected=cloudCtx?.userId||null,epoch=cloudEpoch;const pass=form.querySelector('[name=password]');if(pass)pass.value='';cloudBusy=true;cloudMessage('Autenticando…');
- try{const a=await cloudFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:String(f.get('email')||'').trim(),password:String(f.get('password')||'')}});if(epoch!==cloudEpoch||!form.isConnected)return;cloudAcceptAuth(a,expected);cloudBusy=false;if(cloudCtx){cloudCtx.note='';cloudAutoSchedule(1200)}await cloudPanel()}
+ try{const a=await cloudFetch('/auth/v1/token?grant_type=password',{method:'POST',body:{email:String(f.get('email')||'').trim(),password:String(f.get('password')||'')}});if(epoch!==cloudEpoch||!form.isConnected)return;cloudAcceptAuth(a,expected);await bioRefreshSaved(cloudAccount);cloudBusy=false;if(cloudCtx){cloudCtx.note='';cloudAutoSchedule(1200)}await cloudPanel()}
  catch(e){if(epoch===cloudEpoch&&form.isConnected)cloudMessage(expected?'Não foi possível entrar. Use a mesma conta que abriu a família.':'Não foi possível entrar. Confira a conta e senha do Gerenciador.')}
  finally{if(epoch===cloudEpoch)cloudBusy=false}
 }
@@ -453,7 +453,7 @@ async function cloudEncryptSpace(id,revision,space,pass){
 async function cloudDecryptSpace(h,pass){const d=await decryptBackup(h.envelope,pass);if(d?.format!=='gestor-casa-cloud-v1'||d.id!==h.id||d.revision!==h.revision||!validateSpace(d.space,'local'))throw Error('invalid-space');return d.space}
 function cloudEnter(h,space,pass,role,auto=true){
  if(cloudCtx||!cloudAccount||!validateSpace(space,'local')||!['owner','editor','viewer'].includes(role))throw Error('invalid-space');
- cloudLocalLedger=ledger;cloudCtx={id:h.id,name:h.name,ownerId:h.owner_id,revision:h.revision,role,userId:cloudAccount.id,pass,dirty:false,conflict:false};cloudAutoInit(cloudCtx,auto);ledger={schema:2,active:'local',spaces:{demo:clone(ledger.spaces.demo),local:clone(space)}};syncLedger();chats=[];expanded.clear();nav('home');toast('Família aberta. Espaço local preservado.');if(cloudDraftCandidates(cloudCtx).length)cloudDraftPanel();
+ cloudLocalLedger=ledger;cloudCtx={id:h.id,name:h.name,ownerId:h.owner_id,revision:h.revision,role,userId:cloudAccount.id,pass,dirty:false,conflict:false};cloudAutoInit(cloudCtx,auto);bioLast(true);bioLastActivity=Date.now();ledger={schema:2,active:'local',spaces:{demo:clone(ledger.spaces.demo),local:clone(space)}};syncLedger();chats=[];expanded.clear();nav('home');toast('Família aberta. Espaço local preservado.');if(cloudDraftCandidates(cloudCtx).length)cloudDraftPanel();
 }
 async function cloudCreate(form){
  if(cloudBusy||!cloudAccount||cloudCtx)return;const f=new FormData(form),name=String(f.get('name')||'').trim(),pass=String(f.get('pass')||'');if(pass.length<16||pass!==f.get('confirm')||!trimText(name,60)||f.get('agree')!=='on'){cloudMessage('Confira o nome, as senhas e a autorização.');return}
@@ -466,7 +466,7 @@ async function cloudCreate(form){
  }catch(e){if(epoch===cloudEpoch&&form.isConnected)cloudMessage(e.message==='size'?'O espaço excede o limite de 8 MB.':e.status===403?'A criação está disponível apenas ao titular do piloto autorizado.':cloudError(e)+' Consulte a lista antes de tentar criar novamente.')}
  finally{if(epoch===cloudEpoch)cloudBusy=false;if(form.isConnected)for(const i of form.querySelectorAll('input[type=password]'))i.value=''}
 }
-function cloudOpenForm(id){const h=cloudListRows.find(x=>x.id===id);if(!h||cloudCtx||cloudBusy)return;openModal('Abrir família',cloudHeader()+'<p><b>'+esc(h.name)+'</b> · '+cloudRoleLabel(h.role)+'</p><form id="cloudOpenForm"><input name="id" type="hidden" value="'+esc(id)+'">'+cloudPassFields(false)+'<label class="check-row"><input name="auto" type="checkbox" checked>Sincronizar automaticamente nesta sessão</label><p id="cloudStatus" class="tiny muted"></p><div class="modal-footer">'+btn('Voltar','x','cloud-panel')+'<button class="primary" type="submit">'+icon('lock')+' Abrir</button></div></form>')}
+function cloudOpenForm(id){const h=cloudListRows.find(x=>x.id===id);if(!h||cloudCtx||cloudBusy)return;openModal('Abrir família',cloudHeader()+'<p><b>'+esc(h.name)+'</b> · '+cloudRoleLabel(h.role)+'</p>'+bioEntryButton(id)+'<form id="cloudOpenForm"><input name="id" type="hidden" value="'+esc(id)+'">'+cloudPassFields(false)+'<label class="check-row"><input name="auto" type="checkbox" checked>Sincronizar automaticamente nesta sessão</label><p id="cloudStatus" class="tiny muted"></p><div class="modal-footer">'+btn('Voltar','x','cloud-panel')+'<button class="primary" type="submit">'+icon('lock')+' Abrir</button></div></form>')}
 async function cloudRead(id){
  if(!cloudUUID(id))throw Error('invalid');const arr=await cloudAPI('gc2_households','id=eq.'+id+'&select=id,owner_id,name,revision,envelope,updated_at'),h=arr?.[0];if(h?.id!==id||!cloudUUID(h.owner_id)||!Number.isInteger(h.revision))throw Error('access');
  let role='owner';if(h.owner_id!==cloudAccount.id){const rows=await cloudAPI('gc2_members','household_id=eq.'+id+'&user_id=eq.'+cloudAccount.id+'&select=role');role=rows?.[0]?.role;if(!['editor','viewer'].includes(role))throw Error('access')}
@@ -486,7 +486,7 @@ function cloudPanelActive(){
  (c.conflict?'<div class="notice">'+icon('alert-triangle')+'<span>O servidor tem outra revisão ou o acesso mudou. Exporte o backup e confira a versão atual antes de refazer as alterações.</span></div>':'')+
  '<p class="cloud-mini" data-cloud-draft-note>'+esc(c.draftNote||'')+'</p><div class="cloud-card-actions">'+(cloudWritable()?'<button type="button" class="primary" data-action="cloud-publish" '+(!c.dirty||c.conflict||cloudBusy||cloudWork?'disabled':'')+'>'+icon('upload')+' Enviar agora</button>':'')+control('Atualizar','refresh-cw','cloud-pull')+
  (cloudOwner()?control('Integrantes','users','cloud-members')+control('Trocar senha','lock','cloud-rotate'):'')+
- control('Backup protegido','download','secure-backup')+control('Rascunhos'+(drafts?' ('+drafts+')':''),'file-text','cloud-drafts')+
+ control(bioMatches(c.id,c.userId)?'Biometria ativa':'Ativar biometria','fingerprint','bio-settings')+(bioLive?control('Bloquear','lock','bio-lock'):'')+control('Backup protegido','download','secure-backup')+control('Rascunhos'+(drafts?' ('+drafts+')':''),'file-text','cloud-drafts')+
  control('Espaço local','arrow-left','cloud-exit')+control('Sair da conta','log-out','cloud-signout')+
  (cloudOwner()?'<button type="button" class="secondary wide danger" data-action="cloud-delete">'+icon('trash-2')+' Excluir família da nuvem</button>':'')+'</div><p id="cloudStatus" class="tiny muted" aria-live="polite"></p><p class="cloud-mini">Piloto: use dados fictícios. Guarde a senha familiar separada do login. Alterações pendentes podem ser recuperadas se o rascunho cifrado tiver sido salvo.</p><div class="modal-footer">'+btn('Fechar','check','close','primary')+'</div>')
 }
@@ -527,13 +527,13 @@ function cloudExitPrompt(signout=false){
  if(!cloudCtx.dirty){cloudExit(signout);return}
  openModal('Sair da família','<div class="notice">'+icon('info')+'<span>Há alterações nesta sessão que não foram enviadas. Exporte um backup protegido ou envie antes de sair.</span></div><div class="stack">'+btn('Exportar protegido','lock','secure-backup')+btn('Voltar','arrow-left','cloud-panel')+btn('Descartar alterações e sair','log-out',signout?'cloud-signout-confirm':'cloud-exit-confirm')+'</div>')
 }
-async function cloudExit(signout=false){
- if((cloudBusy||cloudWork))return;const account=cloudAccount;cloudEpoch++;cloudListRows=[];
- if(cloudCtx){cloudAutoStop();cloudDraftRemove(cloudCtx,false);cloudCtx.pass='';cloudCtx=null;ledger=cloudLocalLedger;cloudLocalLedger=null;
+async function cloudExit(signout=false,preserveDraft=false){
+ if((cloudBusy||cloudWork))return;const account=cloudAccount,wasBio=!!bioLive;cloudEpoch++;cloudListRows=[];bioLast(preserveDraft);
+ if(cloudCtx){cloudAutoStop();if(!preserveDraft)cloudDraftRemove(cloudCtx,false);cloudCtx.pass='';cloudCtx=null;ledger=cloudLocalLedger;cloudLocalLedger=null;
   try{const raw=localStorage.getItem(STORE);if(raw!==loadedRaw){const next=raw===null?initialStore():migrateStore(JSON.parse(raw));if(!validateStore(next))throw Error('invalid');ledger=next;loadedRaw=raw;storageIssue=''}}catch{storageIssue='Os registros locais precisam ser recarregados antes de editar.'}
   syncLedger();chats=[];expanded.clear();nav('home');toast('Voltou ao espaço local preservado.');
  }else closeModal();
- if(signout){cloudAccount=null;if(account)try{await cloudFetch('/auth/v1/logout?scope=local',{method:'POST',token:account.token})}catch{}toast('Sessão familiar encerrada neste aparelho.')}
+ if(wasBio&&!signout){cloudAccount=null;bioRelease()}if(signout){const saved=bioRead();if(saved&&(!account||saved.v.uid===account.id)){try{localStorage.removeItem(BIO_STORE)}catch{}}bioRelease();cloudAccount=null;if(account)try{await cloudFetch('/auth/v1/logout?scope=local',{method:'POST',token:account.token})}catch{}toast('Sessão familiar encerrada neste aparelho.')}
 }
 async function cloudCopy(){if(!cloudAccount)return;try{await navigator.clipboard.writeText(cloudAccount.id);toast('Código de integrante copiado.')}catch{cloudMessage('Selecione e copie o código exibido.')}}
 // Nenhum registro descriptografado da família é escrito no localStorage.
@@ -541,11 +541,11 @@ window.addEventListener('beforeunload',e=>{if(cloudCtx?.dirty){e.preventDefault(
 
 function cloudRotateForm(){if(!cloudOwner()||(cloudBusy||cloudWork))return;if(cloudCtx.dirty||cloudCtx.conflict){cloudMessage('Envie ou atualize a revisão antes de trocar a senha.');return}openModal('Trocar senha familiar',cloudHeader('A nova senha protege a próxima revisão. Entregue-a somente aos integrantes autorizados. Arquivos já baixados com a senha anterior não podem ser revogados.')+'<form id="cloudRotateForm">'+cloudPassFields()+'<p id="cloudStatus" class="tiny muted"></p><div class="modal-footer">'+btn('Cancelar','x','cloud-panel')+'<button class="primary" type="submit">Trocar senha</button></div></form>')}
 async function cloudRotate(form){if(!cloudOwner()||(cloudBusy||cloudWork)||cloudCtx.dirty||cloudCtx.conflict||!cloudAccount)return;const f=new FormData(form),pass=String(f.get('pass')||''),c=cloudCtx,rev=c.revision,epoch=cloudEpoch;if(pass.length<16||pass!==f.get('confirm')||pass===c.pass){cloudMessage('Informe uma nova senha forte e confirme.');return}cloudBusy=true;cloudMessage('Protegendo a revisão com a nova senha…');
- try{const envelope=await cloudEncryptSpace(c.id,rev+1,clone(activeSpace()),pass);if(epoch!==cloudEpoch||cloudCtx!==c||!form.isConnected)return;const rows=await cloudAPI('gc2_households','id=eq.'+c.id+'&revision=eq.'+rev+'&select=id,revision',{method:'PATCH',body:{revision:rev+1,envelope},prefer:'return=representation'});if(epoch!==cloudEpoch||cloudCtx!==c)return;if(rows?.[0]?.id!==c.id||rows[0].revision!==rev+1){c.conflict=true;throw Error('conflict')}c.pass=pass;c.revision=rev+1;c.note='';cloudBusy=false;cloudPanelActive();cloudAutoSchedule(45000);cloudMessage('Senha familiar atualizada. Compartilhe a nova senha somente com membros autorizados.')}
+ try{const envelope=await cloudEncryptSpace(c.id,rev+1,clone(activeSpace()),pass);if(epoch!==cloudEpoch||cloudCtx!==c||!form.isConnected)return;const rows=await cloudAPI('gc2_households','id=eq.'+c.id+'&revision=eq.'+rev+'&select=id,revision',{method:'PATCH',body:{revision:rev+1,envelope},prefer:'return=representation'});if(epoch!==cloudEpoch||cloudCtx!==c)return;if(rows?.[0]?.id!==c.id||rows[0].revision!==rev+1){c.conflict=true;throw Error('conflict')}c.pass=pass;c.revision=rev+1;c.note='';await bioRefreshSaved(cloudAccount,pass);cloudBusy=false;cloudPanelActive();cloudAutoSchedule(45000);cloudMessage('Senha familiar atualizada. Compartilhe a nova senha somente com membros autorizados.')}
  catch(e){if(epoch===cloudEpoch&&cloudCtx===c){cloudMessage(e.message==='conflict'?'Versão alterada. Atualize antes de repetir.':cloudError(e)+' Em caso de resposta incerta, confira a versão antes de repetir.')}}finally{if(epoch===cloudEpoch)cloudBusy=false;if(form.isConnected)for(const i of form.querySelectorAll('input[type=password]'))i.value=''}
 }
 function cloudDeleteForm(){if(!cloudOwner()||(cloudBusy||cloudWork))return;openModal('Excluir família da nuvem','<div class="notice">'+icon('info')+'<span>Exclui a cópia compartilhada e todos os acessos. Os dados locais antigos ficam intactos. Exporte antes um backup protegido se desejar preservar a família.</span></div><div class="stack">'+btn('Exportar protegido','lock','secure-backup')+'</div><form id="cloudDeleteForm"><label class="field">Digite EXCLUIR para confirmar<input name="confirm" required autocomplete="off"></label><p id="cloudStatus" class="tiny muted"></p><div class="modal-footer">'+btn('Cancelar','x','cloud-panel')+'<button type="submit" class="primary">Excluir família</button></div></form>')}
-async function cloudDelete(form){if(!cloudOwner()||(cloudBusy||cloudWork)||!cloudAccount)return;const f=new FormData(form);if(f.get('confirm')!=='EXCLUIR'){cloudMessage('Digite EXCLUIR.');return}const c=cloudCtx,epoch=cloudEpoch;cloudBusy=true;try{const rows=await cloudAPI('gc2_households','id=eq.'+c.id+'&revision=eq.'+c.revision+'&select=id',{method:'DELETE',prefer:'return=representation'});if(epoch!==cloudEpoch||cloudCtx!==c)return;if(rows?.[0]?.id!==c.id)throw Error('conflict');cloudBusy=false;await cloudExit(false);toast('Família excluída da nuvem. Espaço local preservado.')}catch(e){if(epoch===cloudEpoch&&cloudCtx===c)cloudMessage(e.message==='conflict'?'A revisão mudou. Atualize e tente novamente.':cloudError(e))}finally{if(epoch===cloudEpoch)cloudBusy=false}}
+async function cloudDelete(form){if(!cloudOwner()||(cloudBusy||cloudWork)||!cloudAccount)return;const f=new FormData(form);if(f.get('confirm')!=='EXCLUIR'){cloudMessage('Digite EXCLUIR.');return}const c=cloudCtx,epoch=cloudEpoch;cloudBusy=true;try{const rows=await cloudAPI('gc2_households','id=eq.'+c.id+'&revision=eq.'+c.revision+'&select=id',{method:'DELETE',prefer:'return=representation'});if(epoch!==cloudEpoch||cloudCtx!==c)return;if(rows?.[0]?.id!==c.id)throw Error('conflict');cloudBusy=false;if(bioMatches(c.id,c.userId)){try{localStorage.removeItem(BIO_STORE)}catch{}}await cloudExit(false);toast('Família excluída da nuvem. Espaço local preservado.')}catch(e){if(epoch===cloudEpoch&&cloudCtx===c)cloudMessage(e.message==='conflict'?'A revisão mudou. Atualize e tente novamente.':cloudError(e))}finally{if(epoch===cloudEpoch)cloudBusy=false}}
 
 // 2.1: sincronização em segundo plano, revisão otimista e rascunhos cifrados.
 let cloudWork=false,cloudAutoTimer=null,cloudDraftRows=[],cloudDraftRun=null;
@@ -596,7 +596,7 @@ async function cloudDraftSave(){
   if(cloudCtx!==c||!c.dirty)return;
   // Escreve apenas a cópia cifrada; a última gravação é ordenada por uma única tarefa.
   const raw=JSON.stringify({v:1,revision:rev,at:new Date().toISOString(),envelope});localStorage.setItem(cloudDraftKey(c),raw);if(localStorage.getItem(cloudDraftKey(c))!==raw)throw Error('write');
-  c.draftNote='Rascunho protegido neste aparelho.';cloudStatusRefresh()
+  c.draftSavedSeq=seq;c.draftSavedRev=rev;c.draftNote='Rascunho protegido neste aparelho.';cloudStatusRefresh()
  }catch(e){if(cloudCtx===c&&c.dirty){c.draftNote='Não foi possível proteger o rascunho neste aparelho. Não feche a aba antes de enviar ou exportar.';cloudStatusRefresh()}}
  finally{if(cloudDraftRun===run)cloudDraftRun=null;if(cloudCtx===c&&c.dirty&&(run.again||seq!==c.seq||rev!==c.revision))void cloudDraftSave()}
 }
@@ -673,7 +673,7 @@ async function cloudPublish(manual=true){
 }
 window.addEventListener('online',()=>{cloudStatusRefresh();cloudAutoSchedule(1000)});
 window.addEventListener('offline',()=>{cloudStatusRefresh()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){cloudStatusRefresh();cloudAutoSchedule(1200)}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){cloudStatusRefresh();cloudAutoSchedule(1200)}else if(cloudCtx?.dirty){void cloudDraftSave();}});
 
 // Comandos domésticos locais: somente abrem formulários revisáveis; nunca gravam diretamente.
 function parseDomesticCommand(raw){
@@ -706,6 +706,159 @@ function aiModuleTools(){
  const modules=[['shopping-basket','Compras','Como está minha lista de compras?'],['car','Veículos','Como estão meus veículos?'],['house','Imóveis','Como estão meus imóveis?'],['users','Família','Como está minha família?'],['wrench','Manutenção','Como estão minhas tarefas de manutenção?'],['package','Patrimônio','Como está meu patrimônio?'],['folder-lock','Documentos','Como estão as validades dos documentos?'],['target','Metas','Como estão minhas metas e reservas?'],['calendar-days','Agenda','Como está minha agenda?'],['repeat','Assinaturas','Quais são minhas assinaturas?']];
  return '<details class="ai-module-tools"><summary>'+icon('layout-grid')+' Consultar módulos</summary><div class="grid two">'+modules.map(([i,l,q])=>'<button type="button" class="secondary" data-prompt="'+esc(q)+'">'+icon(i)+esc(l)+'</button>').join('')+'</div></details><details class="ai-module-tools"><summary>'+icon('plus')+' Exemplos de comandos</summary><div class="stack">'+['Cadastrar veículo Gol','Agendar manutenção revisão do carro','Adicionar item na lista arroz 5 kg','Criar meta viagem de 1000','Cadastrar conta a pagar internet de 120','Cadastrar integrante'].map(q=>'<button type="button" class="secondary ai-example" data-prompt="'+esc(q)+'">'+esc(q)+'</button>').join('')+'</div><p class="tiny muted">Os comandos preenchem um formulário. Você revisa e confirma antes de salvar.</p></details>'
 }
+
+// 2.2: cofre local opcional, protegido pela PRF da chave de acesso do dispositivo.
+// Não é um login WebAuthn no servidor: a sessão Supabase continua sendo validada pelo servidor.
+// Nunca guarda senha de login, senha familiar ou token de atualização em texto aberto.
+const BIO_STORE='gestor-casa-family-vault-v1',BIO_LAST='gestor-casa-family-last-v1',BIO_LOCK='gestor-casa-family-vault-exclusive-v1';
+let bioLive=null,bioLease=null,bioBusy=false,bioLastActivity=Date.now(),bioHiddenAt=0;
+const bioEncode=s=>new TextEncoder().encode(s);
+const bioRandom=n=>crypto.getRandomValues(new Uint8Array(n));
+const bioURL=bytes=>backupB64(bytes).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function bioRead(){
+ try{const raw=localStorage.getItem(BIO_STORE);if(!raw||raw.length>48000)return null;const v=JSON.parse(raw);
+ if(v?.version!==1||!cloudUUID(v.uid)||!cloudUUID(v.hid)||backupBytes(v.credential,1024).length<1||backupBytes(v.salt,32).length!==32||backupBytes(v.iv,12).length!==12||backupBytes(v.data,32000).length<16)return null;
+ return {v,raw};
+ }catch{return null}
+}
+function bioLast(want){try{if(want===true)localStorage.setItem(BIO_LAST,'1');else if(want===false)localStorage.removeItem(BIO_LAST);return localStorage.getItem(BIO_LAST)==='1'}catch{return false}}
+function bioSupported(){return cloudOriginOK()&&!!(globalThis.PublicKeyCredential&&navigator.credentials?.create&&navigator.credentials?.get&&navigator.locks?.request)}
+function bioMatches(id,uid){const b=bioRead();return !!(b&&b.v.hid===id&&b.v.uid===uid)}
+function bioAAD(v){return bioEncode(JSON.stringify(['gestor-casa-family-vault',1,location.origin,location.pathname,v.uid,v.hid,v.credential,v.salt]))}
+async function bioSeal(v,key,payload){
+ const iv=bioRandom(12),data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:bioAAD(v)},key,bioEncode(JSON.stringify(payload))));
+ return {...v,iv:backupB64(iv),data:backupB64(data)}
+}
+async function bioUnseal(v,key){
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:backupBytes(v.iv,12),additionalData:bioAAD(v)},key,backupBytes(v.data,32000));
+ const p=JSON.parse(new TextDecoder().decode(plain));
+ if(p?.uid!==v.uid||p?.hid!==v.hid||typeof p.pass!=='string'||p.pass.length<16||p.pass.length>128||typeof p.refresh!=='string'||!p.refresh||p.refresh.length>8192)throw Error('vault');
+ return p
+}
+function bioAcquire(){
+ if(bioLease)return Promise.resolve(true);
+ return new Promise(resolve=>{
+  try{navigator.locks.request(BIO_LOCK,{ifAvailable:true},lock=>{
+   if(!lock){resolve(false);return}
+   return new Promise(release=>{bioLease=release;resolve(true)})
+  }).catch(()=>resolve(false))}catch{resolve(false)}
+ })
+}
+function bioRelease(){bioLive=null;if(bioLease){const release=bioLease;bioLease=null;release()}}
+async function bioPrf(v){
+ const challenge=bioRandom(32),salt=backupBytes(v.salt,32),id=backupBytes(v.credential,1024);
+ const cred=await navigator.credentials.get({publicKey:{challenge,rpId:location.hostname,allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:salt}}}}});
+ if(!cred||backupB64(new Uint8Array(cred.rawId))!==v.credential)throw Error('vault');
+ const cd=JSON.parse(new TextDecoder().decode(cred.response.clientDataJSON)),ad=new Uint8Array(cred.response.authenticatorData);
+ if(cd.type!=='webauthn.get'||cd.origin!==location.origin||cd.crossOrigin===true||cd.challenge!==bioURL(challenge)||ad.length<37||(ad[32]&5)!==5)throw Error('vault');
+ const rp=new Uint8Array(await crypto.subtle.digest('SHA-256',bioEncode(location.hostname)));
+ if(!rp.every((x,i)=>x===ad[i]))throw Error('vault');
+ const out=cred.getClientExtensionResults()?.prf?.results?.first;
+ if(!out||out.byteLength!==32)throw Error('prf');
+ const bytes=new Uint8Array(out);try{return await crypto.subtle.importKey('raw',bytes,{name:'AES-GCM'},false,['encrypt','decrypt'])}finally{bytes.fill(0)}
+}
+async function bioPersist(live,refresh,pass=live.pass){
+ if(bioLive!==live||!bioLease)throw Error('vault');
+ const v=await bioSeal(live.v,live.key,{uid:live.v.uid,hid:live.v.hid,pass,refresh});
+ if(bioLive!==live||!bioLease||localStorage.getItem(BIO_STORE)!==live.raw)throw Error('vault');
+ const raw=JSON.stringify(v);localStorage.setItem(BIO_STORE,raw);if(localStorage.getItem(BIO_STORE)!==raw)throw Error('vault');
+ live.v=v;live.raw=raw;live.pass=pass
+}
+async function bioRefreshSaved(account,pass){
+ const b=bioLive;if(!b||b.v.uid!==account?.id)return;
+ try{await bioPersist(b,account.refresh,pass||b.pass)}catch{bioRelease();toast('A sessão protegida não pôde ser atualizada. Use a senha se precisar entrar novamente.')}
+}
+function bioEntryButton(id=null){
+ const b=bioRead();if(!b||cloudCtx||(id&&b.v.hid!==id)||(cloudAccount&&b.v.uid!==cloudAccount.id))return '';
+ return '<div class="bio-entry">'+btn('Entrar com biometria','fingerprint','bio-open','primary')+'<p class="tiny muted">Desbloqueio do celular. Se indisponível, entre com as senhas.</p></div>'
+}
+function bioResume(){
+ if(cloudCtx)return cloudPanel();const b=bioRead();
+ openModal('Reabrir família','<div class="bio-hero">'+tag('fingerprint','orange')+'<h3>Gestor Casa IA</h3><p>Seus registros familiares estão separados do espaço local.</p></div>'+bioEntryButton()+'<p id="cloudStatus" class="tiny muted" aria-live="polite"></p><div class="stack">'+btn('Entrar com senha','lock','bio-password')+(b?btn('Desativar acesso biométrico','trash-2','bio-forget-prompt'):'')+btn('Usar espaço local','arrow-left','bio-local')+'</div>')
+}
+function bioPassword(){if(cloudAccount)cloudPanel();else cloudAuthForm()}
+function bioLocal(){bioLast(false);closeModal();render()}
+function bioSettings(){
+ if(!cloudCtx){bioResume();return}
+ const c=cloudCtx,b=bioRead(),same=!!(b&&b.v.uid===c.userId&&b.v.hid===c.id);
+ openModal('Acesso por biometria','<div class="bio-hero">'+tag('fingerprint','orange')+'<h3>'+ (same?'Biometria cadastrada':'Ativar biometria')+'</h3></div><p>A chave de acesso do celular protege a senha familiar e a sessão desta conta neste navegador. O sistema pode pedir digital, rosto ou PIN. A senha de 16 caracteres continua sendo a recuperação em outro aparelho.</p><p class="tiny muted">A ativação vale para uma família neste aparelho. Não altera permissões de nenhum integrante. Use somente em aparelho confiável. O desbloqueio familiar exige internet para verificar o acesso. O bloqueio automático ocorre após inatividade, quando não há formulário aberto.</p>'+(same&&bioLive?btn('Bloquear agora','lock','bio-lock','primary'):'')+'<div class="stack">'+btn(same?'Cadastrar novamente':b?'Substituir cadastro deste aparelho':'Cadastrar desbloqueio do celular','fingerprint','bio-enroll','primary')+(b?btn('Desativar neste aparelho','trash-2','bio-forget-prompt'):'')+btn('Voltar','arrow-left','cloud-panel')+'</div><p id="cloudStatus" class="tiny muted" aria-live="polite"></p>')
+}
+async function bioEnroll(){
+ const c=cloudCtx,a=cloudAccount,epoch=cloudEpoch;
+ if(!c||!a||a.id!==c.userId||cloudBusy||cloudWork||bioBusy)return;
+ if(!bioSupported()){cloudMessage('Este navegador não oferece o cofre biométrico seguro. Continue usando a senha familiar.');return}
+ if(c.dirty||c.conflict){cloudMessage('Sincronize as alterações antes de cadastrar a biometria.');return}
+ const old=bioRead();if(old&&!confirm('Substituir o cadastro biométrico deste aparelho? Nenhum dado da família será apagado.'))return;
+ const lastRaw=localStorage.getItem(BIO_STORE);bioBusy=true;cloudBusy=true;cloudMessage('Confirme no sistema do celular…');let ok=false;
+ try{
+  if(!await bioAcquire())throw Error('busy');
+  const salt=bioRandom(32),id=bioRandom(32),challenge=bioRandom(32);
+  const credential=await navigator.credentials.create({publicKey:{rp:{name:'Gestor Casa IA',id:location.hostname},user:{id,name:'Gestor Casa '+c.id.slice(0,8),displayName:'Gestor Casa IA — família'},challenge,pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',residentKey:'required',userVerification:'required'},timeout:60000,attestation:'none',extensions:{prf:{eval:{first:salt}}}}});
+  if(!credential?.rawId||credential.getClientExtensionResults()?.prf?.enabled===false)throw Error('prf');
+  if(epoch!==cloudEpoch||cloudCtx!==c||cloudAccount!==a||currentModal!=='Acesso por biometria')throw Error('cancel');
+  const v={version:1,uid:c.userId,hid:c.id,credential:backupB64(new Uint8Array(credential.rawId)),salt:backupB64(salt)};
+  // Segunda verificação confirma que a PRF pode efetivamente abrir o cofre.
+  const key=await bioPrf(v);
+  if(epoch!==cloudEpoch||cloudCtx!==c||cloudAccount!==a||currentModal!=='Acesso por biometria'||localStorage.getItem(BIO_STORE)!==lastRaw)throw Error('cancel');
+  bioLive={v,key,raw:lastRaw,pass:c.pass};await bioPersist(bioLive,a.refresh,c.pass);ok=true;bioLastActivity=Date.now();bioLast(true);
+ }catch(e){cloudMessage(e.message==='busy'?'Feche o Gestor Casa em outra janela e tente novamente.':e.message==='prf'?'A chave de acesso não suporta criptografia PRF neste celular. Nenhuma senha foi salva. Use a senha familiar.':'Não foi possível cadastrar. Nenhum registro da família foi alterado.')}
+ finally{if(!ok)bioRelease();bioBusy=false;cloudBusy=false;if(ok){bioSettings();cloudMessage('Biometria ativada. Guarde sua senha familiar para recuperação.');render()}}
+}
+async function bioOpen(){
+ const saved=bioRead(),epoch=cloudEpoch,modal=currentModal;
+ if(!saved||cloudCtx||bioBusy||cloudBusy||cloudWork)return;
+ if(cloudAccount&&cloudAccount.id!==saved.v.uid){cloudMessage('Entre com a conta que cadastrou esta biometria.');return}
+ if(!bioSupported()){cloudMessage('O navegador não suporta desbloqueio protegido. Use a senha.');return}
+ if(!cloudOnline()){cloudMessage('Conecte-se à internet para verificar o acesso familiar.');return}
+ bioBusy=true;cloudBusy=true;let ok=false;cloudMessage('Confirme a digital ou o bloqueio do celular…');
+ try{
+  if(!await bioAcquire())throw Error('busy');
+  if(localStorage.getItem(BIO_STORE)!==saved.raw)throw Error('vault');
+  const key=await bioPrf(saved.v),p=await bioUnseal(saved.v,key);
+  if(epoch!==cloudEpoch||currentModal!==modal||cloudCtx)throw Error('cancel');
+  bioLive={v:saved.v,key,raw:saved.raw,pass:p.pass};
+  if(!cloudAccount){
+   const a=await cloudFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:p.refresh}});
+   if(epoch!==cloudEpoch||currentModal!==modal||cloudCtx)throw Error('cancel');
+   cloudAcceptAuth(a,p.uid)
+  }
+  if(cloudAccount.id!==p.uid)throw Error('auth');
+  await bioPersist(bioLive,cloudAccount.refresh,p.pass);
+  const {h,role}=await cloudRead(p.hid),space=await cloudDecryptSpace(h,p.pass);
+  if(epoch!==cloudEpoch||currentModal!==modal||cloudCtx)throw Error('cancel');
+  cloudEnter(h,space,p.pass,role,true);bioLastActivity=Date.now();ok=true;
+ }catch(e){cloudMessage(e.message==='busy'?'Feche o Gestor Casa em outra janela e tente novamente.':e.message==='prf'?'Desbloqueio criptográfico não disponível. Use as senhas.':e.message==='access'?'Seu acesso à família não está disponível.':'Não foi possível desbloquear. A sessão ou a senha familiar pode ter mudado. Entre com senha e recadastre se necessário.')}
+ finally{if(!ok){bioRelease();if(cloudAccount&&cloudAccount.id===saved.v.uid)cloudAccount=null}bioBusy=false;cloudBusy=false}
+}
+function bioForgetPrompt(){
+ openModal('Desativar biometria','<p>Remover o cofre protegido deste navegador? Os dados da família, as permissões e a senha de recuperação não serão alterados. A próxima entrada exigirá as senhas.</p><div class="modal-footer">'+btn('Cancelar','x',cloudCtx?'bio-settings':'bio-resume')+btn('Desativar','trash-2','bio-forget','primary')+'</div><p id="cloudStatus" class="tiny muted"></p>')
+}
+async function bioForget(){
+ if(bioBusy||cloudBusy||cloudWork)return;
+ bioBusy=true;try{if(!await bioAcquire())throw Error('busy');localStorage.removeItem(BIO_STORE);if(localStorage.getItem(BIO_STORE)!==null)throw Error('storage');bioRelease();if(cloudCtx)bioSettings();else bioResume();cloudMessage('Acesso biométrico removido deste aparelho.');render()}
+ catch{cloudMessage('Não foi possível remover o cadastro. Feche outras janelas e tente novamente.');if(!bioLive)bioRelease()}
+ finally{bioBusy=false}
+}
+async function bioLock(auto=false){
+ const c=cloudCtx;if(!c||!bioLive||bioBusy||cloudBusy||cloudWork)return;
+ if(auto&&currentModal)return;
+ bioBusy=true;
+ try{
+  if(c.dirty){
+   if(c.auto&&!c.conflict&&cloudOnline())await cloudPublish(false);
+   if(cloudCtx!==c)return;
+   if(c.dirty){await cloudDraftSave();if(cloudDraftRun?.ctx===c||c.draftSavedSeq!==c.seq||c.draftSavedRev!==c.revision||!localStorage.getItem(cloudDraftKey(c))){cloudMessage('Ainda há alterações sem cópia confirmada. Envie antes de bloquear.');return}}
+  }
+  if(cloudCtx!==c||cloudWork||cloudBusy)return;
+  // O rascunho protegido não é excluído no bloqueio. A reabertura mostra a recuperação.
+  await cloudExit(false,true);cloudAccount=null;bioRelease();bioLast(true);bioResume();render()
+ }finally{bioBusy=false}
+}
+function bioActivity(){bioLastActivity=Date.now()}
+for(const event of ['pointerdown','keydown','touchstart'])document.addEventListener(event,bioActivity,{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bioHiddenAt=Date.now();else if(bioHiddenAt){if(Date.now()-bioHiddenAt>=60000&&bioLive)void bioLock(true);bioHiddenAt=0}});
+function bioCheckIdle(){if(bioLive&&cloudCtx&&Date.now()-bioLastActivity>=300000)void bioLock(true);setTimeout(bioCheckIdle,15000)}
+function bioStartup(){if(bioLast())bioResume();bioCheckIdle()}
 
 let ledger,loadedRaw=null,storageIssue='';
 try{loadedRaw=localStorage.getItem(STORE);ledger=loadedRaw===null?initialStore():migrateStore(JSON.parse(loadedRaw));if(!validateStore(ledger))throw Error('invalid')}catch(e){ledger=initialStore();storageIssue='Armazenamento local indisponível ou inconsistente. Nenhuma alteração será gravada; preserve seus backups e tente abrir em um navegador compatível.'}
@@ -759,7 +912,7 @@ const btn=(label,i,act,cl='secondary')=>'<button type="button" class="'+cl+'" da
 const ib=(label,i,act)=>'<button type="button" class="icon-btn" aria-label="'+esc(label)+'" title="'+esc(label)+'" data-action="'+act+'">'+icon(i)+'</button>';
 const tag=(i,c='')=>'<span class="tag-icon '+c+'">'+icon(i)+'</span>';
 function getTitle(t,sub,extra=''){return '<div class="page-title"><div><h1>'+esc(t)+'</h1><p class="muted">'+esc(sub)+'</p></div>'+extra+'</div>'}
-function navigation(){let html=pages.map(([n,i,t])=>'<button type="button" class="nav-btn '+(tab===n?'active ':'')+(n==='ai'?'ia':'')+'" data-nav="'+n+'" '+(tab===n?'aria-current="page"':'')+'><span class="nav-icon">'+icon(i)+'</span><span>'+t+'</span></button>').join('');$('#sidebar').innerHTML='<div class="brand"><span class="mark">'+icon('house')+'</span><div><strong>Gestor Casa <span class="accent">IA</span></strong><small>Finanças e organização</small></div></div><nav aria-label="Navegação principal">'+html+'</nav><div class="sidebar-foot"><button class="nav-btn" data-action="settings">'+icon('settings')+'<span>Ajustes</span></button><div class="tiny muted" style="padding:8px 12px">Versão 2.1 piloto • '+activeLabel()+'</div></div>';$('#bottomNav').innerHTML=html;
+function navigation(){let html=pages.map(([n,i,t])=>'<button type="button" class="nav-btn '+(tab===n?'active ':'')+(n==='ai'?'ia':'')+'" data-nav="'+n+'" '+(tab===n?'aria-current="page"':'')+'><span class="nav-icon">'+icon(i)+'</span><span>'+t+'</span></button>').join('');$('#sidebar').innerHTML='<div class="brand"><span class="mark">'+icon('house')+'</span><div><strong>Gestor Casa <span class="accent">IA</span></strong><small>Finanças e organização</small></div></div><nav aria-label="Navegação principal">'+html+'</nav><div class="sidebar-foot"><button class="nav-btn" data-action="settings">'+icon('settings')+'<span>Ajustes</span></button><div class="tiny muted" style="padding:8px 12px">Versão 2.2 piloto • '+activeLabel()+'</div></div>';$('#bottomNav').innerHTML=html;
 $('#topbar').innerHTML='<div class="mobile-brand"><span class="mark">'+icon('house')+'</span><strong>Gestor Casa <span class="accent">IA</span></strong></div><div class="context">'+icon('house')+'<b>Minha casa</b><span class="muted">/</span><span class="muted">'+pages.find(x=>x[0]===tab)[2]+'</span></div><div class="row header-tools"><button class="demo" data-action="spaces"><span class="demo-dot"></span>'+activeLabel()+'</button>'+ib(prefs.hidden?'Mostrar valores':'Ocultar valores',prefs.hidden?'eye-off':'eye','privacy')+ib('Notificações','bell','notifications')+ib('Ajustes','settings','settings')+'</div>'}
 function segment(){return '<div class="seg period-seg" aria-label="Período">'+[['hoje','Hoje'],['semana','Semana'],['mes','Mês'],['ano','Ano'],['custom','Período']].map(([v,t])=>'<button '+(v==='custom'?'data-action="range"':'data-period="'+v+'"')+' class="'+(period===v?'active':'')+'" aria-pressed="'+(period===v)+'">'+t+'</button>').join('')+'</div>'}
 function metric(name,val,i,color=''){return '<div class="card metric"><div class="row">'+tag(i,color)+'<span class="tiny muted">'+name+'</span></div><div class="amount '+(color==='green'?'positive':color==='red'?'negative':'')+'">'+showMoney(val)+'</div></div>'}
@@ -1374,7 +1527,7 @@ function toast(t){$('#toastHost').innerHTML='<div class="toast">'+esc(t)+'</div>
 function openModal(title,html){if(speechSession&&title!=='Lançamento por comando'){try{speechSession.abort()}catch{}speechSession=null}if(!currentModal)modalFocus=document.activeElement;currentModal=title;$('#modalHost').innerHTML='<div class="modal-root" id="backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="card-head"><h2 id="dialogTitle">'+esc(title)+'</h2>'+ib('Fechar','x','close')+'</div>'+html+'</section></div>';document.body.style.overflow='hidden';$('#main').inert=true;$('#sidebar').inert=true;$('#topbar').inert=true;$('#bottomNav').inert=true;requestAnimationFrame(()=>{const panel=$('#modalHost .modal');if(panel){panel.scrollTop=0;panel.querySelector('button')?.focus({preventScroll:true})}})}
 function closeModal(restore=true){aiReceiptSaved=null;invalidateAI();reportConfig=null;reportSnapshot=null;reportView=null;if(fileUrl){URL.revokeObjectURL(fileUrl);fileUrl=null}currentModal=null;$('#modalHost').innerHTML='';document.body.style.overflow='';for(const id of ['main','sidebar','topbar','bottomNav'])$('#'+id).inert=false;if(restore&&modalFocus?.isConnected)modalFocus.focus();modalFocus=null}
 function settings(){openModal('Ajustes','<div class="field">Aparência<div class="seg">'+[['light','Claro'],['dark','Escuro'],['system','Automático']].map(([v,t])=>'<button data-theme-choice="'+v+'" class="'+(prefs.theme===v?'active':'')+'" aria-pressed="'+(prefs.theme===v)+'">'+t+'</button>').join('')+'</div></div><div class="toggle-row">'+tag('layout-dashboard','gray')+'<div class="grow"><b>Modo simplificado</b><div class="tiny muted">Mostra só os itens mais importantes.</div></div><button class="switch" role="switch" aria-label="Modo simplificado" aria-checked="'+prefs.simple+'" data-action="simple"></button></div><div class="toggle-row">'+tag('eye-off','gray')+'<div class="grow"><b>Ocultar valores</b><div class="tiny muted">Oculta saldos e gráficos dos painéis.</div></div><button class="switch" role="switch" aria-label="Ocultar valores" aria-checked="'+prefs.hidden+'" data-action="privacy"></button></div><div class="toggle-row">'+tag('sparkles','gray')+'<div class="grow"><b>Gerenciador de Apps</b><div class="tiny muted">Central de IA · autorização pelo Furcin Apps</div></div>'+btn(aiConnection()?'Conectado':'Conectar','settings','ai-connect','secondary')+'</div><h3 style="margin:16px 0 3px">Personalizar painel</h3>'+widgetList.map(([v,t])=>'<label class="check-row"><input type="checkbox" data-widget="'+v+'" '+(prefs.widgets.includes(v)?'checked':'')+'>'+t+'</label>').join('')+'<h3 style="margin:16px 0 6px">Dados locais</h3><div class="stack">'+btn('Instalar aplicativo','smartphone-download','pwa-install')+btn('Família na nuvem','users','cloud-panel')+btn('Trocar espaço','arrow-left-right','spaces')+btn('Exportar backup','download','backup')+btn('Importar backup','upload','restore')+btn('Exportar protegido','lock','secure-backup')+btn('Importar protegido','lock','secure-restore')+(mode==='demo'?btn('Restaurar demonstração','rotate-ccw','reset'):'')+'</div><div class="modal-footer">'+btn('Concluído','check','close','primary')+'</div><p class="tiny muted" style="margin-top:12px">O espaço local permanece neste navegador. O espaço familiar é separado e envia registros criptografados conforme o modo de sincronização escolhido. O login da IA não protege os registros locais. Faça backups e use dados fictícios durante os testes.</p>')}
-function spaceBanner(){if(cloudCtx)return cloudBanner();return '<div class="space-banner"><div class="grow"><b>'+activeLabel()+'</b><small>'+esc(storageIssue|| (mode==='demo'?'Piloto 2.1 · dados fictícios. Não use dados financeiros reais.':'Piloto 2.1 · use somente dados fictícios; dados salvos neste navegador.'))+'</small></div><button class="link" data-action="spaces">'+icon('arrow-left-right')+' Trocar espaço</button></div>'}
+function spaceBanner(){if(cloudCtx)return cloudBanner();return '<div class="space-banner"><div class="grow"><b>'+activeLabel()+'</b><small>'+esc(storageIssue|| (mode==='demo'?'Piloto 2.2 · dados fictícios. Não use dados financeiros reais.':'Piloto 2.2 · use somente dados fictícios; dados salvos neste navegador.'))+'</small></div><button class="link" data-action="spaces">'+icon('arrow-left-right')+' Trocar espaço</button></div>'}
 function spaces(){if(cloudCtx){cloudPanel();return}openModal('Espaço financeiro','<div class="notice">'+icon('info')+'<div>Os espaços são independentes. Trocar de espaço não apaga registros. Para testar sem exemplos, escolha Espaço local. Ainda não use informações sensíveis: não há login ou proteção em nuvem.</div></div><div class="stack" style="margin-top:14px">'+[['demo','Demonstração','Dados fictícios para conhecer as funções','layout-dashboard'],['local','Espaço local','Começa vazio, com uma carteira de saldo zero','wallet']].map(([m,t,d,i])=>'<button class="mod" data-space="'+m+'" style="width:100%;min-height:68px">'+tag(i)+'<div class="grow"><strong>'+t+'</strong><span class="muted">'+d+'</span></div>'+(mode===m?'<span class="chip orange">Atual</span>':icon('chevron-right'))+'</button>').join('')+'</div>')}
 function switchSpace(m){if(cloudCtx){cloudPanel();return}if(!['demo','local'].includes(m))return;if(m===mode){closeModal();return}const next=clone(ledger);next.active=m;if(commit(next)){invalidateAI(!managerStored());budgetMonth='';planView='goal';planFailedDraft=null;chats=[];expanded.clear();period='mes';customStart=month+'-01';customEnd=initialDate;financeSection='ledger';cardFilter='all';accountFilter='open';accountKind='all';reportConfig=null;reportSnapshot=null;reportView=null;reportKind='all';reportLimit=30;nav('home');toast('Espaço alterado. Os registros anteriores foram preservados.')}}
 function rangeForm(){const [a,b]=range();openModal('Escolher período','<form id="rangeForm"><label class="field">Data inicial<input name="start" type="date" min="1900-01-01" max="'+initialDate+'" value="'+a+'" required></label><label class="field">Data final<input name="end" type="date" min="1900-01-01" max="'+initialDate+'" value="'+b+'" required></label><p class="tiny muted">Os totais e a lista respeitam o intervalo escolhido. O saldo atual mostra todas as movimentações registradas.</p><div id="rangeError" class="negative tiny" aria-live="polite"></div><div class="modal-footer">'+btn('Cancelar','x','close')+'<button type="submit" class="primary">'+icon('check')+' Aplicar</button></div></form>')}
@@ -1839,7 +1992,7 @@ function planShortcut(){
 function moduleDetail(id){if(Object.hasOwn(houseTypes,id)){housePage(id);return}if(id==='metas'){plansPage('goal');return}if(id==='reservas'){plansPage('reserve');return}if(id==='saude-financeira'){plansPage('health');return}if(id==='planejamento'){budgetPage(month);return}if(id==='compras'){shoppingPage('history');return}if(id==='settings'){settings();return}if(id==='agenda'){openModal('Agenda financeira','<p class="tiny muted">Contas e faturas em aberto, por vencimento.</p>'+dueList()+'<h3 style="margin:16px 0 6px">Tarefas e validades</h3>'+houseDueRows(20));return}if(id==='assinaturas'){accountFilter='series';accountKind='all';setFinanceSection('accounts');return}const x=modules.find(m=>m.id===id);if(!x)return;let content='<div class="row" style="margin:6px 0 14px">'+tag(x.i)+'<p class="muted">'+x.desc+'</p></div><div class="notice">'+icon('info')+'Prévia de interface · implementação planejada para a versão '+x.v+'.</div>';if(mode==='local'&&!x.agenda)content+='<p class="muted" style="margin-top:15px">Módulo ainda não habilitado neste espaço.</p>';else if(x.agenda)content+='<div style="margin-top:12px">'+billList()+'</div>';else if(x.goals)content+='<div style="margin-top:15px" class="stack">'+[['Reserva de emergência',1250000,2000000],['Viagem em família',240000,600000]].map(([n,a,b])=>'<div><div class="row between"><b>'+n+'</b><span>'+showMoney(a)+' / '+showMoney(b)+'</span></div><div class="progress" style="margin-top:8px"><i style="width:'+(prefs.hidden?0:a/b*100)+'%"></i></div></div>').join('')+'</div>';else if(x.details){let details=x.details;if(id==='compras')details=[['Compras de alimentação no mês',sum(entries.filter(e=>e.cat==='Alimentação'&&e.value<0&&e.date.startsWith(month)).map(e=>-e.value))]];if(id==='veiculos')details=[['Despesas de transporte',sum(entries.filter(e=>e.cat==='Transporte'&&e.value<0&&e.date.startsWith(month)).map(e=>-e.value))]];if(id==='imoveis')details=[['Despesas de moradia',sum(entries.filter(e=>e.cat==='Moradia'&&e.value<0&&e.date.startsWith(month)).map(e=>-e.value))],['Aluguel recebido',sum(entries.filter(e=>e.name==='Aluguel recebido'&&e.type==='income'&&e.date.startsWith(month)).map(e=>e.value))]];content+='<div class="stack" style="margin-top:15px">'+details.map(([n,v])=>'<div class="row between"><span>'+n+'</span><b>'+showMoney(v)+'</b></div>').join('')+'</div>'}else content+='<p class="muted" style="margin-top:15px">O cadastro e a edição deste módulo serão disponibilizados nas próximas versões.</p>';openModal(x.t,content+'<div class="modal-footer">'+btn('Voltar','check','close','primary')+'</div>')}
 function notifications(){openModal('Notificações','<p class="muted" style="margin-bottom:10px">Compromissos em aberto · sem alertas externos ativados.</p>'+dueList(8)+'<h3 style="margin:16px 0 6px">Tarefas e validades</h3>'+houseDueRows()+'<div class="modal-footer">'+btn('Ver agenda','calendar-days','go-agenda','primary')+'</div>')}
 function reset(){openModal('Restaurar demonstração','<p>Voltar aos dados fictícios originais? Somente o espaço de demonstração será restaurado. Seus registros no espaço local e preferências serão mantidos.</p><div class="modal-footer">'+btn('Cancelar','x','settings')+btn('Restaurar','rotate-ccw','reset-confirm','primary')+'</div>')}
-const actionsMap={'cloud-auto-toggle':cloudAutoToggle,'cloud-drafts':cloudDraftPanel,'pwa-install':pwaInstall,'cloud-panel':cloudPanel,'cloud-create':cloudCreateForm,'cloud-copy':cloudCopy,'cloud-publish':cloudPublish,'cloud-pull':cloudPullPrompt,'cloud-pull-confirm':()=>cloudPull(true),'cloud-members':cloudMembers,'cloud-exit':()=>cloudExitPrompt(false),'cloud-exit-confirm':()=>cloudExit(false),'cloud-signout':()=>cloudExitPrompt(true),'cloud-signout-confirm':()=>cloudExit(true),'cloud-rotate':cloudRotateForm,'cloud-delete':cloudDeleteForm,'secure-backup':()=>secureBackupDialog(false),'secure-restore':()=>secureBackupDialog(true),'plan-recover':openRecoveredPlan,'plan-home':()=>plansPage('goal'),'plan-new':()=>planForm(),'plan-back':()=>plansPage(),'plan-wallets':planWallets,'plan-health-ai':()=>planAskAI(),'budget-open':()=>budgetPage(month),'budget-back':()=>budgetPage(),'ai-confirm-save':confirmAIForm,'ai-view-saved':viewAISaved,'shopping-list':shoppingListPage,'shopping-list-new':()=>shoppingListItemForm(),'shopping-list-catalog':shoppingListCatalog,'shopping-list-clear':()=>shoppingListClear(false),'shopping-list-clear-confirm':()=>shoppingListClear(true),'shopping-history':()=>shoppingPage('history'),'shopping-compare':()=>shoppingPage('compare'),'shopping-example':shoppingExample,'ai-finish-saved':()=>{closeModal();nav('ai')},'ai-connect':aiConnectionDialog,'ai-quick-access':quickAIConnect,'ai-login-passkey':()=>managerPasskey(false),'ai-register-passkey':()=>managerPasskey(true),'ai-disconnect':managerDisconnect,'ai-remember-on':managerEnableRemember,'ai-remember-off':managerDisableRemember,'ai-restore':managerRestoreUI,'ai-command':()=>commandDialog(),'ai-speech':startSpeech,'ai-analysis':()=>addChat('Analisar minha vida financeira'),'ai-remote-text':aiRemoteText,'ai-read-image':aiReadImage,'ai-sample-real':aiReadSampleReal,'ai-send-image':aiSendImage,'ai-receipt-manual':aiReceiptManual,'report-export':()=>reportExport(),'report-summary':()=>setReportPreset('resumo'),'report-full':()=>setReportPreset('completo'),'report-custom':()=>setReportPreset('personalizado'),'report-preview':reportPreview,'report-adjust':()=>reportExport('personalizado',true),'report-download':()=>reportDownload(false),'report-open':()=>reportDownload(true),'report-more':()=>{reportLimit+=50;$('#reportDetails').innerHTML=reportDetailsContent(buildReportData())},settings,privacy:()=>{prefs.hidden=!prefs.hidden;if(prefs.hidden){chats=[];invalidateAI(true)}savePrefs();render();if(currentModal==='Ajustes')settings();if(!prefs.hidden&&managerStored())managerRestoreUI()},simple:()=>{prefs.simple=!prefs.simple;savePrefs();render();settings()},close:()=>closeModal(),new:()=>newEntry(),transfer:()=>newEntry(null,'transfer'),'new-wallet':()=>walletForm(),spaces,range:rangeForm,audit:showAudit,backup:backupPrompt,'backup-download':downloadBackup,restore:restorePrompt,'restore-confirm':restoreConfirm,'new-pay':()=>accountForm(),'new-receive':()=>accountForm(null,'receive'),'new-card':()=>cardForm(),'new-purchase':()=>purchaseForm(),receipt:()=>capture('receipt'),import:()=>capture('import'),voice,notifications,'sample-receipt':sampleReceipt,'go-ai':()=>nav('ai'),'go-agenda':()=>{closeModal();nav('modules');moduleDetail('agenda')},reset,'reset-confirm':()=>{const next=clone(ledger);next.spaces.demo=demoSpace();if(commit(next)){chats=[];closeModal();nav('home');toast('Demonstração restaurada.')}}};
+const actionsMap={'bio-resume':bioResume,'bio-password':bioPassword,'bio-local':bioLocal,'bio-settings':bioSettings,'bio-enroll':bioEnroll,'bio-open':bioOpen,'bio-forget-prompt':bioForgetPrompt,'bio-forget':bioForget,'bio-lock':()=>bioLock(false),'cloud-auto-toggle':cloudAutoToggle,'cloud-drafts':cloudDraftPanel,'pwa-install':pwaInstall,'cloud-panel':cloudPanel,'cloud-create':cloudCreateForm,'cloud-copy':cloudCopy,'cloud-publish':cloudPublish,'cloud-pull':cloudPullPrompt,'cloud-pull-confirm':()=>cloudPull(true),'cloud-members':cloudMembers,'cloud-exit':()=>cloudExitPrompt(false),'cloud-exit-confirm':()=>cloudExit(false),'cloud-signout':()=>cloudExitPrompt(true),'cloud-signout-confirm':()=>cloudExit(true),'cloud-rotate':cloudRotateForm,'cloud-delete':cloudDeleteForm,'secure-backup':()=>secureBackupDialog(false),'secure-restore':()=>secureBackupDialog(true),'plan-recover':openRecoveredPlan,'plan-home':()=>plansPage('goal'),'plan-new':()=>planForm(),'plan-back':()=>plansPage(),'plan-wallets':planWallets,'plan-health-ai':()=>planAskAI(),'budget-open':()=>budgetPage(month),'budget-back':()=>budgetPage(),'ai-confirm-save':confirmAIForm,'ai-view-saved':viewAISaved,'shopping-list':shoppingListPage,'shopping-list-new':()=>shoppingListItemForm(),'shopping-list-catalog':shoppingListCatalog,'shopping-list-clear':()=>shoppingListClear(false),'shopping-list-clear-confirm':()=>shoppingListClear(true),'shopping-history':()=>shoppingPage('history'),'shopping-compare':()=>shoppingPage('compare'),'shopping-example':shoppingExample,'ai-finish-saved':()=>{closeModal();nav('ai')},'ai-connect':aiConnectionDialog,'ai-quick-access':quickAIConnect,'ai-login-passkey':()=>managerPasskey(false),'ai-register-passkey':()=>managerPasskey(true),'ai-disconnect':managerDisconnect,'ai-remember-on':managerEnableRemember,'ai-remember-off':managerDisableRemember,'ai-restore':managerRestoreUI,'ai-command':()=>commandDialog(),'ai-speech':startSpeech,'ai-analysis':()=>addChat('Analisar minha vida financeira'),'ai-remote-text':aiRemoteText,'ai-read-image':aiReadImage,'ai-sample-real':aiReadSampleReal,'ai-send-image':aiSendImage,'ai-receipt-manual':aiReceiptManual,'report-export':()=>reportExport(),'report-summary':()=>setReportPreset('resumo'),'report-full':()=>setReportPreset('completo'),'report-custom':()=>setReportPreset('personalizado'),'report-preview':reportPreview,'report-adjust':()=>reportExport('personalizado',true),'report-download':()=>reportDownload(false),'report-open':()=>reportDownload(true),'report-more':()=>{reportLimit+=50;$('#reportDetails').innerHTML=reportDetailsContent(buildReportData())},settings,privacy:()=>{prefs.hidden=!prefs.hidden;if(prefs.hidden){chats=[];invalidateAI(true)}savePrefs();render();if(currentModal==='Ajustes')settings();if(!prefs.hidden&&managerStored())managerRestoreUI()},simple:()=>{prefs.simple=!prefs.simple;savePrefs();render();settings()},close:()=>closeModal(),new:()=>newEntry(),transfer:()=>newEntry(null,'transfer'),'new-wallet':()=>walletForm(),spaces,range:rangeForm,audit:showAudit,backup:backupPrompt,'backup-download':downloadBackup,restore:restorePrompt,'restore-confirm':restoreConfirm,'new-pay':()=>accountForm(),'new-receive':()=>accountForm(null,'receive'),'new-card':()=>cardForm(),'new-purchase':()=>purchaseForm(),receipt:()=>capture('receipt'),import:()=>capture('import'),voice,notifications,'sample-receipt':sampleReceipt,'go-ai':()=>nav('ai'),'go-agenda':()=>{closeModal();nav('modules');moduleDetail('agenda')},reset,'reset-confirm':()=>{const next=clone(ledger);next.spaces.demo=demoSpace();if(commit(next)){chats=[];closeModal();nav('home');toast('Demonstração restaurada.')}}};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){const d=b.dataset;
  if(d.draftRecover!==undefined){cloudDraftAction(Number(d.draftRecover),'recover');return}if(d.draftExport!==undefined){cloudDraftAction(Number(d.draftExport),'export');return}if(d.draftDelete!==undefined){cloudDraftAction(Number(d.draftDelete),'delete');return}if(d.draftDeleteConfirm!==undefined){cloudDraftAction(Number(d.draftDeleteConfirm),'delete-confirm');return}
  if(d.cloudOpen){cloudOpenForm(d.cloudOpen);return}if(d.cloudToggle){const [uid,role]=d.cloudToggle.split('|');cloudMemberChange(uid,role==='editor'?'viewer':'editor');return}if(d.cloudRevoke){cloudRevokePrompt(d.cloudRevoke);return}if(d.cloudRevokeConfirm){cloudMemberChange(d.cloudRevokeConfirm);return}
@@ -1863,7 +2016,7 @@ if(globalThis.navigator?.serviceWorker&&location.protocol==='https:'&&location.p
  navigator.serviceWorker.register('./gestor-casa-sw.js',{scope:'./gestor-casa-ia-piloto.html',updateViaCache:'none'}).catch(()=>{});
 }
 
-recoverPlanQuery();render();
+recoverPlanQuery();render();bioStartup();
 window.addEventListener('storage',managerStorageChanged);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&managerStored()&&!prefs.hidden&&!aiConnection())managerRestoreUI()});
 if(managerStored()&&!prefs.hidden)managerRestoreUI();
