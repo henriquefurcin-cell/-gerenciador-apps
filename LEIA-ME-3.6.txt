@@ -1,0 +1,31 @@
+GESTOR CASA IA 3.6 — ORGANIZAÇÃO INTEGRADA (PILOTO)
+Atualização sobre 3.5. Nenhuma configuração Supabase ou API precisa ser substituída.
+
+ANTES DE ATUALIZAR
+Exporte o backup pessoal e o backup protegido da família. Sincronize as alterações familiares pendentes.
+Extraia o ZIP e envie os arquivos para a raiz do mesmo repositório GitHub, substituindo os arquivos de mesmo nome. Não desinstale nem limpe o armazenamento. Atualize os dois celulares, feche e reabra o app com internet. Continue usando dados fictícios para validar.
+
+MEU FINANCEIRO > ORGANIZAR
+Fontes de renda: cadastre a fonte (Ponto Solda, aluguel etc.). Em Receber renda, escolha o tipo e a carteira, data e valor. O cadastro da fonte não cria receita.
+Gasto coberto: informe custo total, parcela própria e quem cobriu a diferença. Registre apenas despesas novas fora do cartão. A cobertura não entra como receita ou débito. Opcionalmente vincule a um veículo existente. Histórico permite remover apenas a cobertura informativa, sem apagar a despesa pessoal.
+Contribuir à família: registra o repasse como saída particular, com referência única. Copie a referência. No espaço familiar, em Organizar > Registrar contribuição, informe o mesmo código e valor, usando a carteira em que realmente entrou. Não transfere dinheiro real. O recebimento familiar não pode ser repetido com o mesmo código. Confira os dois lados antes de excluir ou corrigir.
+O painel Organizar mostra as contribuições separadamente; os relatórios de cada espaço continuam mostrando seus próprios fluxos de caixa. Não existe um consolidado somando os dois espaços.
+
+FAMÍLIA > FINANCEIRO > CARTÕES > FATURAS INTEGRADAS
+1. Sincronize e abra a família no aparelho do titular. O cartão particular deve existir nesse aparelho.
+2. Toque em Vincular cartão particular. Se já existe um cartão correspondente na família, selecione-o para preservar compras e pagamentos. Os dias de fechamento/vencimento devem coincidir. Caso contrário, crie a referência familiar com um apelido público. A referência contém somente nome e ciclo, não o limite ou as compras pessoais.
+3. Registre as compras familiares nessa referência (inclusive pelo leitor de notinhas); registre as outras compras no cartão particular. No cadastro manual de compra particular, escolha Particular ou Profissional.
+4. No aparelho do titular, com família aberta, o painel mostra o total da fatura por ciclo, parcela particular/profissional/familiar, valores pagos e em aberto e limite estimado. Se a família estiver desatualizada, confira o estado exibido e sincronize. Não é uma fatura fornecida pelo banco.
+5. As baixas ainda são feitas em cada espaço e carteira correspondente, pelos comandos de pagamento de fatura existentes. Não registre o total nos dois espaços. Se um único titular pagou as duas partes pela mesma conta, a conciliação completa do pagamento cruzado exige conferência manual; esta versão não executa uma baixa atômica entre os espaços. Não crie uma carteira fictícia para simular um pagamento real.
+6. Vínculo armazenado somente neste aparelho; não é sincronizado, não entra no backup e pode ser refeito escolhendo o cartão familiar existente. Se mudar o nome/ciclo ou apagar um cartão, confira e refaça o vínculo. Os familiares não recebem lançamentos particulares.
+
+FAMÍLIA > ORGANIZAR
+Dividir despesas: escolha um lançamento, compra ou conta existente, os dois responsáveis e o percentual. A divisão é planejada, não cria nova despesa e não declara individualmente quem já pagou.
+Metas e reservas: use Separar/Liberar; indique o responsável. Para liberar valor antigo sem nome, use Anterior. A separação é virtual e depende de saldo já existente na carteira.
+Mais opções: mantém acesso à organização anterior e aos veículos. Em configurações, os temas acompanham ícones e cores, conforme os recursos do navegador. A barra de sistema do Android depende do navegador/PWA.
+
+MEU FUTURO
+Cadastro de tarefas avulsas, diárias ou semanais. Ao concluir uma tarefa recorrente, a próxima fica agendada e não pode ser marcada antes da data. Recompensa conquistada não é dinheiro recebido. O perfil continua local, sem supervisão remota.
+
+VALIDAÇÃO
+Testes automatizados simulados de cálculo, privacidade, contribuições, faturas, reservas, sincronização, backup e biometria; validação real no celular ainda necessária. Não foi possível abrir o Chromium local nesta sessão. Integração com bancos, Gestor Pro, baixa simultânea entre espaços e supervisão remota não foram implementadas.
