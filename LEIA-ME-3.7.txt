@@ -1,0 +1,36 @@
+GESTOR CASA IA 3.7 — ORGANIZAÇÃO FINANCEIRA (PILOTO)
+
+ANTES DE ATUALIZAR
+Exporte backup pessoal e backup protegido da família. Sincronize alterações pendentes.
+Extraia o ZIP; envie os arquivos extraídos à raiz do mesmo repositório GitHub:
+https://github.com/henriquefurcin-cell/-gerenciador-apps
+Substitua somente os arquivos de mesmo nome. Não desinstale, não limpe dados e não exclua carteiras. Aguarde a publicação e feche/reabra com internet. Confirme Piloto 3.7 no espaço particular.
+O Meu Futuro e seus arquivos foram preservados sem alterações.
+
+CARTÕES
+Vínculos da 3.6 são aproveitados no mesmo aparelho. Família > Financeiro > Cartões > Faturas integradas. Sincronize e toque em Disponibilizar resumo no particular, aceitando apenas se quiser armazenar os totais familiares dos cartões vinculados no aparelho sem proteção da senha familiar. São valores agregados por ciclo, sem itens, mantidos somente no dispositivo. Em Meu financeiro > Cartões, o comprometido e o limite estimado passam a incluir o último resumo familiar. Abra Faturas integradas para conferir os ciclos e a data/revisão. A família precisa ser aberta e sincronizada para atualizar o resumo; não é uma atualização em tempo real com a família bloqueada. O resumo pode ser apagado pelo particular e é removido ao sair da conta.
+Não há novo cadastro necessário. As compras particulares não são disponibilizadas a outros integrantes.
+O pagamento simultâneo entre espaços continua indisponível. Registre a baixa de cada parcela correspondente à carteira real; não registre o pagamento integral duas vezes. Se a mesma carteira pagou ambas, confira/concilie o repasse antes de registrar. Não simule uma carteira com saldo fictício.
+
+IMÓVEIS
+Módulos > Imóveis > Bar (alugado a terceiros) > Configurar aluguel mensal.
+Selecione o modelo de recebimento existente para não duplicar os seis lançamentos já agendados, ou programe um novo se ainda não houver. Os recebimentos futuros serão vinculados ao imóvel ao dar baixa; recebimentos anteriores do modelo sem outro vínculo são associados ao confirmar. O vínculo não muda saldo. Editar o modelo vale para ocorrências futuras ainda não geradas. O imóvel mostra receitas, despesas e resultado realizado dos vínculos.
+
+MEU FINANCEIRO > ORGANIZAR
+Continuam as fontes de renda, pró-labore, gastos cobertos e metas.
+Programar reembolso: selecione uma despesa pessoal já paga, informe pagador, valor e previsão. Gera conta a receber sem alterar saldo, evita duas contas ativas para a mesma despesa. Baixe quando receber.
+Contribuir à família: registre saída. Ao abrir família > Organizar > Registrar contribuição, os repasses particulares deste aparelho ainda não identificados aparecem como opção de preenchimento. Confira o destino, valor e referência; confirme a entrada real e sincronize. Não há transferência bancária nem gravação atômica dos dois espaços. Os repasses não compõem consumo/receita operacional; ainda aparecem nos fluxos de caixa.
+Metas, reservas, e divisão de despesas já existentes continuam disponíveis.
+
+VISÃO GERAL
+Painel de planejamento de caixa: dinheiro livre após reservas, reservado, contas a pagar e receber em 30 dias com atrasos, receitas recorrentes e atrasos a receber.
+Projeções 7, 30, 60, 90 e 365 dias. A simulação de recorrências ainda não geradas fica destacada separadamente; não cria lançamentos. Modelos com revisão pendente/colisão não são ampliados. Receitas futuras não garantidas.
+
+APARÊNCIA / NOTINHAS / MICROFONE
+Ajuste de fundo dos ícones rápidos conforme tema; cor estática do manifesto mudou para grafite neutro. O Android pode manter cor original em instalações existentes; não é possível garantir cor dinâmica da barra de sistema nem do ícone instalado.
+Notinhas: conflito de categoria entre descrição impressa e interpretação é sinalizado para revisão, preservando texto impresso quando a categoria diverge; não garante reconhecimento perfeito. Histórico e comparação mantidos.
+Microfone: diagnóstico de permissão bloqueada e orientação; não há atalho universal para abrir permissões do Android pela web.
+
+VALIDAÇÃO E LIMITES
+Testes automatizados simulados de registros 3.6, renda/repasses, cartões, privacidade do resumo, imóvel/recorrência e baixa, reembolso duplicado, projeção, backup, sincronização, biometria, notificações e service worker. O navegador local não abriu; falta teste visual e real no celular e na nuvem. Use dados fictícios no piloto. Não altera o Supabase ou a API.
+Painel dos pais e sincronização infantil foram adiados conforme solicitado. Integração bancária e baixa cruzada automática não foram implantadas. 
