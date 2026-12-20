@@ -1,7 +1,7 @@
-// Gestor Casa IA 3.7. Escopo restrito ao HTML do Gestor Casa.
+// Gestor Casa IA 3.9. Escopo restrito ao HTML do Gestor Casa.
 // Nunca intercepta ou guarda credenciais, Supabase, IA ou dados da família.
 'use strict';
-const CACHE='furcin-gestor-casa-shell-v3.7';
+const CACHE='furcin-gestor-casa-shell-v3.9';
 const root=new URL('./',self.location.href);
 const app=new URL('gestor-casa-ia-piloto.html',root);
 const shell=['gestor-casa-ia-piloto.html','gestor-casa-manifest.webmanifest','gestor-casa-icon-192.png','gestor-casa-icon-512.png','gestor-casa-maskable-512.png'].map(f=>new URL(f,root).href);
@@ -49,4 +49,4 @@ self.addEventListener('notificationclick',event=>{
  })());
 });
 
-self.addEventListener('message',event=>{if(event.data?.type==='gc24-version')event.ports?.[0]?.postMessage({version:'3.7'});});
+self.addEventListener('message',event=>{if(event.data?.type==='gc24-version')event.ports?.[0]?.postMessage({version:'3.9'});});

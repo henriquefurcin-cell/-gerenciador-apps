@@ -1,0 +1,48 @@
+GESTOR CASA IA 3.9 — MEU FUTURO COMPARTILHADO
+================================================
+
+PUBLICAÇÃO
+1. Faça um backup protegido de cada espaço adulto pelo próprio app. Não limpe dados do navegador, não desinstale o PWA e não apague registros para atualizar.
+2. Extraia o ZIP. No repositório existente do GitHub Pages, substitua os arquivos do Gestor Casa pelos arquivos de mesmo nome e inclua gestor-casa-meu-futuro-local.html (novo).
+   Repositório: https://github.com/henriquefurcin-cell/-gerenciador-apps
+   Não apague arquivos dos outros aplicativos.
+3. Aguarde o GitHub Actions finalizar a publicação. Feche e reabra o aplicativo com internet. Verifique a identificação Piloto 3.9 em Meu financeiro.
+   Adulto: https://henriquefurcin-cell.github.io/-gerenciador-apps/gestor-casa-ia-piloto.html
+   Juvenil: https://henriquefurcin-cell.github.io/-gerenciador-apps/gestor-casa-meu-futuro.html
+4. A estrutura nova do Meu Futuro já foi adicionada ao Supabase vinculado ao projeto. Não é necessário executar SQL ou criar outro banco para testar neste projeto.
+
+PAIS
+No celular de cada responsável: desbloqueie a família compartilhada com a própria conta (proprietário ou editor). Na tela inicial ou em Módulos, abra Meu Futuro > Painel dos pais. Crie um perfil com apelido fictício, uma única vez. O outro responsável deve encontrar o mesmo perfil após Atualizar.
+Na aba Mesada, configure parte fixa, teto mensal de recompensa e dia de referência. Registre a parte fixa com o botão mensal (uma vez por mês; não é automática). Registre crédito adicional ou surpresa; os valores são virtuais, não alteram contas bancárias ou carteiras adultas.
+Na aba Tarefas, crie uma tarefa, recompensa, data disponível e repetição. O cálculo de divisão da parte variável é opcional. Aprove só após a filha marcar como feita. Caso o limite mensal tenha sido alcançado, a recompensa é limitada; o valor real a creditar aparece na confirmação. A próxima tarefa recorrente é criada ao aprovar, contando a partir da data prevista ou da aprovação se estiver atrasada.
+Na aba Metas, crie objetivos, guarde ou libere saldo virtual e confira o progresso. A filha também pode criar metas e registrar gastos virtuais limitados ao saldo livre.
+Na aba Acesso, gere o convite do celular da filha e copie o link. O convite contém uma credencial exclusiva ao perfil juvenil: não envie para outras pessoas. Um novo convite invalida o antigo. Ele expira em 180 dias, ou pode ser revogado a qualquer momento. Não use a conta adulta no celular juvenil.
+
+FILHA
+Abra o link recebido no Chrome. O app entra diretamente no Meu Futuro após validar o convite; não exige cadastro de e-mail nem senha da família. Instale, se desejar, pelo menu do navegador (Instalar aplicativo ou Adicionar à tela inicial).
+O celular guarda a credencial para reabertura; o navegador deve permitir armazenamento local. Se a autorização expirar ou for revogada, solicite outro convite aos responsáveis.
+As seis abas permitem ver saldo virtual, tarefas, metas, extrato, exercícios e aparência. A tela inicial verifica novidades com internet; use Atualizar nas demais telas. O tema é compartilhado; fotos e fundo são locais, não são enviados ao servidor.
+O Meu Futuro anterior continua acessível no link Versão local anterior na página de entrada. Seus registros locais não são apagados nem migrados para o novo perfil.
+
+ROTEIRO PARA TESTAR
+[ ] Antes de tudo, verificar versão 3.9 nos dois celulares dos pais.
+[ ] Abrir painel no primeiro, criar apelido fictício e conferir o mesmo perfil no segundo.
+[ ] Configurar mesada fixa R$ 20 e limite variável R$ 10; cadastrar "Estudar" por R$ 2.
+[ ] Gerar convite e abrir no celular juvenil. Fechar e reabrir para verificar acesso.
+[ ] Marcar tarefa no celular juvenil; atualizar no celular de um dos pais e aprovar.
+[ ] Conferir saldo +R$ 2 no Meu Futuro, sem alteração de saldo adulto.
+[ ] Registrar mesada fixa e conferir que não pode repetir no mesmo mês.
+[ ] Criar meta de R$ 50, guardar R$ 5 e confirmar diferença entre saldo total/livre.
+[ ] Enviar surpresa fictícia de R$ 3; conferir exibição e extrato na filha.
+[ ] Alterar tema e testar foto local; confirmar que os pais veem apenas cor/modo.
+[ ] Revogar convite de teste e verificar que o aparelho juvenil perde acesso; gerar novo.
+[ ] Conferir pagamentos/repasses 3.8: Pix particular para conta familiar, contribuição, estorno; conferir os dois espaços e não duplicar lançamentos.
+[ ] Conferir faturas integradas, contas recorrentes, baixa, scanner e backup sem apagar dados anteriores.
+[ ] Conferir modo claro/escuro e cor separadamente em Meu financeiro e Família.
+
+LIMITES DO PILOTO
+Um perfil juvenil por família. O dinheiro é apenas um controle educativo. Não há vínculo bancário, débito de mesada na carteira adulta, push de surpresa nem transferência real.
+Dados do Meu Futuro ficam em estrutura separada, protegida por permissões do servidor e convite revogável, mas não são criptografados ponta a ponta como a área financeira familiar. Use apenas dados fictícios; não inclua fotos ou informações pessoais no conteúdo enviado ao servidor. Fotos selecionadas na aparência permanecem no aparelho.
+A barra nativa inferior do Android e o ícone de instalação são controlados em parte pelo sistema/navegador; os componentes internos mudam de acordo com o tema.
+A autorização do microfone depende do navegador e do Android. Não há atalho universal que abra a permissão específica diretamente.
+Sem testes reais nos celulares, ainda é piloto. Foram executados testes automatizados em ambiente simulado e testes de regras no banco com rollback. O teste de acesso por biometria e de instalação real precisa ser confirmado pelos usuários.
